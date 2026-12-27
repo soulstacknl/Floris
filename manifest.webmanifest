@@ -1,0 +1,2 @@
+{ "name": "De boerderij", "short_name": "Boerderij", "lang": "nl", "start_url": "./", "display": "standalone", "background_color": "#4db4e6", "theme_color": "#4db4e6",
+  "icons": [ { "src": "img/icoon.png", "sizes": "512x512", "type": "image/png" }, { "src": "img/icoon.svg", "sizes": "any", "type": "image/svg+xml" } ] }
