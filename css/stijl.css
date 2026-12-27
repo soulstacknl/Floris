@@ -48,10 +48,12 @@ main{min-height:100%}
 .zwaai{transform-box:view-box;transform-origin:112px 120px;animation:zwaai .9s ease-in-out infinite alternate}
 @media(max-aspect-ratio:6/5){.dschaap,.dpaard{display:none}.dkoe{width:calc(18*var(--u));left:calc(50vw + 1*var(--u));bottom:calc(var(--b) + 16*var(--u))}.dboer{left:calc(50vw + 9*var(--u))}}
 .ballon{position:absolute;left:0;bottom:92%;padding:.35em .7em .25em;border-radius:22px 22px 22px 4px;background:#fff;font-weight:850;font-size:clamp(20px,3vw,34px);white-space:nowrap;box-shadow:0 4px 0 rgb(43 26 18/.25);z-index:5}
-.borden{position:absolute;z-index:4;inset:auto 0 0;height:var(--b);display:flex;gap:clamp(8px,2vw,24px);justify-content:center;padding:6px 16px 20px;max-width:1000px;margin:auto}
+.borden{position:absolute;z-index:4;inset:auto 0 0;height:var(--b);display:flex;gap:clamp(8px,2vw,24px);justify-content:center;padding:6px 16px 20px;max-width:1120px;margin:auto}
 .borden a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:26px;background:var(--geel);padding:8px 6px 10px;font-weight:850;font-size:clamp(18px,2.7vw,30px);line-height:1;box-shadow:0 9px 0 #b8810c}
 .borden a:nth-child(2){background:var(--wit);box-shadow:0 9px 0 #bfae90}
-.borden a:nth-child(3){background:#ff8a5c;box-shadow:0 9px 0 #a8431b}
+.borden a:nth-child(3){background:#8bd3f5;box-shadow:0 9px 0 #2a7ba3}
+.borden .stapel b{font-size:clamp(34px,9vh,76px);line-height:1;padding-top:.12em;font-weight:900;color:var(--rood)}.borden .stapel i+i b{color:#1f5fc2}
+.borden a:nth-child(4){background:#ff8a5c;box-shadow:0 9px 0 #a8431b}
 .borden a:active{transform:translateY(7px);box-shadow:0 2px 0 #7a5608}
 .borden a>svg,.borden .stapel{flex:1;min-height:0;width:100%;margin-bottom:8px}
 .stapel{position:relative;display:flex;justify-content:center;align-items:center}
@@ -71,8 +73,8 @@ main{min-height:100%}
 .lijst.trekkers{background:var(--geel)}.lijst.spelletjes{background:var(--rood)}
 .rij{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);max-width:1200px;margin:auto}
 .trekkers .rij,.spelletjes .rij{grid-template-columns:repeat(6,minmax(0,1fr))}
-.trekkers .rij a,.spelletjes .rij a{grid-column:span 2}
-.spelletjes .rij a:nth-child(n+4){grid-column:span 3}
+.trekkers .rij a{grid-column:span 2}
+.spelletjes .rij a{grid-column:span 3}
 .rij a{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;align-items:center;text-align:center;border-radius:30px;padding:20px 16px 14px;font-weight:850;font-size:clamp(19px,2.3vw,28px);line-height:1.1;background:#8fd05a;box-shadow:0 8px 0 #2f6b1b}
 .rij a:active{transform:translateY(6px);box-shadow:none}
 .trekkers .rij a{background:var(--wit);box-shadow:0 8px 0 #c08a10}
@@ -83,6 +85,20 @@ main{min-height:100%}
 .spelletjes .drie svg{height:70%!important}
 .vraag{position:relative}.vraag b{font-size:clamp(70px,10vw,120px);line-height:1;color:var(--rood)}
 .spelletjes .vraag svg{max-width:65%!important}
+
+.leren{background:#1f5fc2}.leren h1,.leren h2{color:var(--wit)}
+.leren h2{max-width:1200px;margin:0 auto 14px;font-size:clamp(26px,3.6vw,38px);font-weight:850;line-height:1}
+.leren .rij{grid-template-columns:repeat(3,minmax(0,1fr))}.leren .rij+h2{margin-top:36px}
+.leren .rij a{background:var(--wit);box-shadow:0 8px 0 #12397a}
+.leren .rij+h2+.rij a{background:var(--geel)}
+.leren .rij a>span:first-child{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:clamp(76px,12vw,130px)}
+.leren .rij a>span:first-child>svg{height:100%;width:auto;max-width:56%}
+.drie svg{height:70%!important}
+.proef>i{display:grid;place-items:center;flex:0 1 72px;aspect-ratio:.85;border-radius:16px;background:#8bd3f5;font-style:normal;font-weight:900;font-size:clamp(30px,5vw,56px);line-height:1;padding-top:.1em}
+.proef>em{font-style:normal;font-weight:900;font-size:clamp(30px,5vw,58px);line-height:1}
+.proef .wagon{flex:0 1 26%}
+.wagon{position:relative;display:block}
+.wagon b{position:absolute;inset:16% 8% 30%;display:grid;place-items:center;color:#fff;font-weight:900;line-height:1;padding-top:.12em;font-size:clamp(20px,3vw,30px)}
 
 /* Weetjes */
 .weet{background:var(--vlak);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:20px clamp(20px,4vw,60px);padding:88px max(16px,5vw) 28px;align-items:center}
@@ -153,6 +169,31 @@ main{min-height:100%}
 .cijfers{display:flex;gap:18px}
 .cijfers button{width:clamp(84px,14vw,130px);aspect-ratio:1;border-radius:32px;background:var(--wit);font-size:clamp(54px,9vw,84px);font-weight:900;line-height:1;padding-top:.12em;box-shadow:0 8px 0 #3b7d23}
 
+.letter,.maken{background:#ffd23f}.lees{background:#ff9d6e}.voeren{background:#8fd05a}.trein{background:none}.spel.trein{background:linear-gradient(#a8e0f5 0 62%,#5fae3b 62%)}
+.dicht .cijfers,.dicht .letters,.dicht .keuze,.dicht .voorraad,.dicht .bak{pointer-events:none}
+.stuk{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,70px);width:100%;max-width:1100px;min-height:0}
+.foto{position:relative;width:min(38vh,36vw,340px);aspect-ratio:1;display:grid;place-items:center;padding:24px;border-radius:36px;background:var(--wit);box-shadow:0 8px 0 rgb(43 26 18/.25)}
+.foto>span{display:grid;place-items:center;width:100%;height:100%;min-height:0}.foto>span>svg{max-height:min(30vh,280px)}
+.foto>svg{position:absolute;right:12px;bottom:10px;width:40px;color:var(--rood)}
+.vakken,.letters{display:flex;justify-content:center;gap:clamp(8px,1.4vw,18px)}
+.vakken i,.letters button{display:grid;place-items:center;width:clamp(76px,12vw,136px);height:clamp(92px,14vw,156px);border-radius:26px;font-style:normal;font-weight:900;font-size:clamp(46px,8.4vw,92px);line-height:1;padding-top:.1em}
+.vakken i{background:rgb(255 255 255/.4);border:5px dashed rgb(43 26 18/.45)}
+.vakken .vol{background:var(--wit);border:0}.vakken .nieuw{background:#b9e58c;animation:om .25s}
+.letters button{background:#fff;box-shadow:0 8px 0 #b8810c}
+.letters button:active,.cijfers button:active,.voorraad button:active{transform:translateY(5px)}
+.letters button:disabled{visibility:hidden}
+.keuze button>svg{max-height:100%}
+.eet{flex:none;gap:clamp(12px,3vw,40px);align-items:flex-end}
+.gast{position:relative;width:min(36%,34vh)}.gast span{display:block}
+.wens{position:absolute;left:62%;bottom:84%;display:flex;align-items:center;gap:6px;background:#fff;border-radius:26px 26px 26px 4px;padding:8px 18px 4px;font-size:clamp(40px,6vw,64px);line-height:1;box-shadow:0 5px 0 rgb(43 26 18/.25)}
+.wens b{font-weight:900;padding-top:.08em}.wens svg{width:.8em}.voeren .eet{padding-top:70px}
+.bak{flex:0 1 520px;min-height:150px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-end;justify-content:center;padding:14px 22px 34px;border-radius:14px 14px 40px 40px;background:linear-gradient(#8a5a30 0 calc(100% - 22px),#5b3818 0)}
+.voorraad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;min-height:76px}
+.voorraad button,.bak button{width:clamp(50px,7vw,68px)}.bak button{width:clamp(42px,5.4vw,58px)}
+div.trein{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;max-width:1100px;padding-bottom:12px}
+.trein .wagon{width:17%;margin-right:.6%}.loc{width:27%}
+.trein .wagon b{font-size:clamp(28px,6vw,68px)}.leeg{background:#fff;color:var(--rood)!important;border-radius:12px;inset:12% 16% 32%!important}.trein .nieuw{color:#ffe27a;animation:om .25s}
+
 .verven{background:linear-gradient(#ffe48a 58%,#c98c16 58%)}
 .doek{flex:1;display:grid;place-items:center;width:min(100%,56vh,620px)}
 .doek svg{cursor:pointer}
@@ -184,8 +225,7 @@ main{min-height:100%}
 
 @media(max-width:760px),(max-width:1100px) and (orientation:portrait){
   .rij,.trekkers .rij,.spelletjes .rij{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trekkers .rij a,.spelletjes .rij a,.spelletjes .rij a:nth-child(n+4){grid-column:auto}
-  .spelletjes .rij a:last-child{grid-column:1/-1}
+  .trekkers .rij a,.spelletjes .rij a{grid-column:auto}
   .rij a{padding:14px 10px 12px;border-radius:24px}
   .trekkers .rij a>svg{height:92px}
   .weet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
@@ -194,6 +234,13 @@ main{min-height:100%}
   .spel header{padding:0 66px}.spel header p{font-size:18px}
   .hok{flex-direction:column;align-items:center;justify-content:flex-end}.hen{width:44%;margin-bottom:-10px}.nest{flex:none;width:100%}
   .veld{max-height:62vh}.rijden{justify-content:center}.keuze{align-content:center}
+}
+@media(max-width:600px){
+  .borden{gap:7px;padding-inline:9px}.borden a{font-size:min(15px,3.9vw);padding-inline:3px;border-radius:20px}
+  .leren .rij{gap:10px}.leren .rij a{font-size:16px;padding:12px 6px 10px}.proef>i{border-radius:9px;font-size:24px;padding-top:0}.proef{gap:3px!important}.proef>em{font-size:23px}
+  .proef .wagon b{font-size:14px}
+  .borden .stapel i{height:62%}.gast{flex:none;width:38%}.wens{left:30%;bottom:96%;padding:6px 12px 2px;font-size:36px}.bak{flex:1;padding-inline:10px}
+  .stuk:not(.eet){flex-direction:column}.foto{width:min(64vw,32vh)}.foto>span>svg{max-height:24vh}
 }
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.trekkers .rij a>svg{height:190px}}
 @media(max-height:480px){
@@ -206,6 +253,9 @@ main{min-height:100%}
   .hok{flex-direction:row;align-items:flex-end;justify-content:center;min-height:0}.hen{width:20%;margin:0}.nest{flex:1;min-height:0;padding:0 24px 24px;background-size:100% 130px}.nest button{width:42px}
   .cijfers button{width:110px;height:72px;aspect-ratio:auto;font-size:48px;border-radius:24px}
   .doek{min-height:0}.doek svg{height:42vh}.potten{flex-wrap:nowrap;gap:10px}.potten button{width:52px;height:56px}.acties{margin:0}.acties button{font-size:20px;padding:10px 24px 6px}
+  .foto{width:42vh;padding:14px}.foto>span>svg{max-height:34vh}.vakken i,.letters button{width:84px;height:84px;font-size:52px;border-radius:20px}.letter,.maken,.lees,.spel.trein,.voeren{min-height:100%}.lees{height:100%}
+  .voeren .hoeveel,.trein .hoeveel{position:absolute;right:92px;top:18px}.voeren .eet{padding-top:20px}.bak{min-height:96px;padding:8px 18px 26px}.gast{width:30vh}.voorraad{min-height:50px;max-width:none}.voorraad button,.bak button{width:42px}.wens{font-size:36px;bottom:60%;left:80%}
+  .trein .wagon{width:13%}.loc{width:20%}
   .borden a{border-radius:20px}.borden{--b:112px}
   .weet{padding-top:20px}.weet h1{font-size:34px;margin:0 70px 12px 0}.feit{padding:10px 14px;margin-bottom:12px;font-size:17px}.held{width:min(100%,62vh)}
 }

@@ -21,6 +21,19 @@ const SPELLEN = [
   { id: 'rijden', naam: 'Trekker rijden', uitleg: 'Tik om te springen. Pak de balen en de appels!' },
   { id: 'wie', naam: 'Wie zegt dat?', uitleg: 'Luister goed. Welk dier hoor je?' },
   { id: 'memory', naam: 'Zoek twee dezelfde', uitleg: 'Draai twee kaartjes om. Zijn ze hetzelfde?' },
-  { id: 'eieren', naam: 'Eieren tellen', uitleg: 'Hoeveel eieren zie je?' },
-  { id: 'verven', naam: 'Trekker verven', uitleg: 'Kies een kleur en tik op de trekker.' }
+  { id: 'eieren', groep: 'tellen', naam: 'Eieren tellen', uitleg: 'Hoeveel eieren zie je?' },
+  { id: 'verven', naam: 'Trekker verven', uitleg: 'Kies een kleur en tik op de trekker.' },
+  { id: 'letter', groep: 'lezen', naam: 'Eerste letter', uitleg: 'Met welke letter begint het woord?' },
+  { id: 'maken', groep: 'lezen', naam: 'Woordjes maken', uitleg: 'Tik de letters aan, van voor naar achter.' },
+  { id: 'lees', groep: 'lezen', naam: 'Lees en kies', uitleg: 'Lees het woord. Welk plaatje hoort erbij?' },
+  { id: 'voeren', groep: 'tellen', naam: 'Dieren voeren', uitleg: 'Geef het dier genoeg appels.' },
+  { id: 'trein', groep: 'tellen', naam: 'Getallentrein', uitleg: 'Welk getal hoort in de lege wagen?' }
 ];
+// Woordjes om te leren lezen. Elk stukje is één klank, dus 'oe' en 'ei' blijven bij elkaar.
+const WOORDEN = [
+  { k: ['k', 'i', 'p'], p: () => DIER.kip() }, { k: ['k', 'oe'], p: () => DIER.koe() }, { k: ['p', 'oe', 's'], p: () => DIER.poes() },
+  { k: ['g', 'ei', 't'], p: () => DIER.geit() }, { k: ['b', 'oe', 'r'], p: () => zwaaiBoer() }, { k: ['h', 'e', 'k'], p: () => PLAAT.hek() },
+  { k: ['w', 'ie', 'l'], p: () => svg(120, 120, wiel(60, 60, 54, 'wagenwiel')) }, { k: ['b', 'oo', 'm'], p: () => PLAAT.boom() }, { k: ['m', 'aa', 'n'], p: () => PLAAT.maan() },
+  { k: ['z', 'o', 'n'], p: () => PLAAT.zon() }, { k: ['v', 'i', 's'], p: () => PLAAT.vis() }, { k: ['k', 'aa', 's'], p: () => PLAAT.kaas() },
+  { k: ['p', 'ee', 'r'], p: () => PLAAT.peer() }, { k: ['m', 'ui', 's'], p: () => PLAAT.muis() }, { k: ['b', 'a', 'l'], p: () => PLAAT.bal() }
+].map(w => ({ ...w, woord: w.k.join('') }));

@@ -31,6 +31,7 @@ const thuis = () => {
     <div class="borden">
       <a href="#dieren">${DIER.koe()}<span>Dieren</span></a>
       <a href="#trekkers">${MACHINE.trekker()}<span>Trekkers</span></a>
+      <a href="#leren"><span class="stapel"><i><b>a</b></i><i><b>3</b></i></span><span>Leren</span></a>
       <a href="#spelletjes">${kaartjes()}<span>Spelletjes</span></a>
     </div>`;
   if (NAAM) $('h1 b').textContent = NAAM;
@@ -53,7 +54,16 @@ const lijst = (soort, titel, dingen, plaat) => {
   app.innerHTML = `<h1>${titel}</h1><div class="rij">${dingen.map(d => `<a href="#${d.id}">${plaat(d)}<span>${d.naam}</span></a>`).join('')}</div>`;
   zeg(titel);
 };
-const spelplaat = s => ({ rijden: () => MACHINE.balenpers(), wie: () => `<span class="vraag">${DIER.schaap()}<b>?</b></span>`, memory: kaartjes, eieren: () => `<span class="drie">${PLAAT.ei()}${PLAAT.ei('#e9b98c')}${PLAAT.ei()}</span>`, verven: () => `<span style="--kap:#d8321f;--spatbord:#ffd23f;--velg:#8cc63f;--dak:#1f5fc2">${MACHINE.trekker()}</span>` })[s.id]();
+const spelplaat = s => ({ rijden: () => MACHINE.balenpers(), wie: () => `<span class="vraag">${DIER.schaap()}<b>?</b></span>`, memory: kaartjes, eieren: () => `<span class="drie">${PLAAT.ei()}${PLAAT.ei('#e9b98c')}${PLAAT.ei()}</span>`, 
+  letter: () => `<span class="proef"><i>k</i>${DIER.kip()}</span>`, maken: () => '<span class="proef"><i>v</i><i>i</i><i>s</i></span>', lees: () => `<span class="proef"><em>vis</em>${PLAAT.vis()}</span>`,
+  voeren: () => `<span class="proef">${DIER.varken()}${PLAAT.appel()}</span>`, trein: () => `<span class="proef">${[1, 2].map(n => `<span class="wagon">${PLAAT.wagen()}<b>${n}</b></span>`).join('')}${MACHINE.trekker()}</span>`,
+  verven: () => `<span style="--kap:#d8321f;--spatbord:#ffd23f;--velg:#8cc63f;--dak:#1f5fc2">${MACHINE.trekker()}</span>` })[s.id]();
+
+const leren = () => {
+  app.className = 'lijst leren';
+  app.innerHTML = '<h1>Wat gaan we leren?</h1>' + [['lezen', 'Lezen'], ['tellen', 'Tellen']].map(([g, titel]) => `<h2>${titel}</h2><div class="rij">${SPELLEN.filter(s => s.groep === g).map(s => `<a href="#spel-${s.id}">${spelplaat(s)}<span>${s.naam}</span></a>`).join('')}</div>`).join('');
+  zeg('Wat gaan we leren?');
+};
 
 const weetje = (d, groep, terug) => {
   const i = groep.indexOf(d), dier = groep === DIEREN, naast = n => groep[(i + n + groep.length) % groep.length];
@@ -74,14 +84,15 @@ const toonPagina = () => {
   const dier = DIEREN.find(d => d.id === p), machine = MACHINES.find(d => d.id === p), spel = SPELLEN.find(d => 'spel-' + d.id === p);
   if (dier) weetje(dier, DIEREN, 'dieren');
   else if (machine) weetje(machine, MACHINES, 'trekkers');
-  else if (spel) { app.className = 'spel ' + spel.id; SPEL[spel.id](spel); zeg(`${spel.naam}. ${spel.uitleg}`); }
+  else if (spel) { app.className = 'spel ' + spel.id; const vraag = SPEL[spel.id](spel); zeg(`${spel.naam}. ${vraag || spel.uitleg}`); }
   else if (p === 'dieren') lijst('dieren', 'Welk dier kies jij?', DIEREN, d => DIER[d.id]());
   else if (p === 'trekkers') lijst('trekkers', 'Welke trekker kies jij?', MACHINES, d => MACHINE[d.id]());
-  else if (p === 'spelletjes') lijst('spelletjes', 'Wat gaan we spelen?', SPELLEN.map(s => ({ ...s, id: 'spel-' + s.id, s })), d => spelplaat(d.s));
+  else if (p === 'spelletjes') lijst('spelletjes', 'Wat gaan we spelen?', SPELLEN.filter(s => !s.groep).map(s => ({ ...s, id: 'spel-' + s.id, s })), d => spelplaat(d.s));
+  else if (p === 'leren') leren();
   else thuis();
   document.body.classList.toggle('begin', app.classList.contains('thuis'));
-  huis.setAttribute('href', spel ? '#spelletjes' : '#thuis');
-  huis.setAttribute('aria-label', spel ? 'Terug naar de spelletjes' : 'Naar het begin');
+  huis.setAttribute('href', spel ? (spel.groep ? '#leren' : '#spelletjes') : '#thuis');
+  huis.setAttribute('aria-label', spel ? 'Terug' : 'Naar het begin');
   huis.innerHTML = spel ? ICOON.terug : ICOON.huis;
   scrollTo(0, 0);
 };
