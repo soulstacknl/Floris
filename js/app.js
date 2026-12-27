@@ -27,6 +27,7 @@ const thuis = () => {
     <button class="ding dkoe" data-dier="koe" aria-label="De koe">${DIER.koe()}</button>
     <button class="ding dtrek" aria-label="De trekker">${MACHINE.trekker()}</button>
     <button class="ding dkip" data-dier="kip" aria-label="De kip">${DIER.kip()}</button>
+    <button class="ding dboer" aria-label="De boer zwaait">${zwaaiBoer()}</button>
     <div class="borden">
       <a href="#dieren">${DIER.koe()}<span>Dieren</span></a>
       <a href="#trekkers">${MACHINE.trekker()}<span>Trekkers</span></a>
@@ -34,6 +35,7 @@ const thuis = () => {
     </div>`;
   if (NAAM) $('h1 b').textContent = NAAM;
   $$('[data-dier]').forEach(b => b.onclick = () => { beweeg(b, 'hup'); ballon(b, DIEREN.find(d => d.id === b.dataset.dier)); });
+  $('.dboer').onclick = e => { beweeg(e.currentTarget, 'hup'); ballon(e.currentTarget, { geluid: 'Hoi!', zeg: NAAM ? `Hoi! Ik ben boer ${NAAM}!` : 'Hoi! Ik ben de boer!' }); };
   $('.dtrek').onclick = e => { KLANK.motor(); beweeg(e.currentTarget, 'rij'); };
   $('.molen').onclick = e => { KLANK.plop(); beweeg(e.currentTarget, 'snel'); };
   $('.schuur').onclick = e => { const open = e.currentTarget.classList.toggle('open'); KLANK.plop(); if (open) zeg('Knor, knor!'); };

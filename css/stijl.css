@@ -39,11 +39,14 @@ main{min-height:100%}
 .open .gluur{opacity:1}
 .deur{transform-box:fill-box;transition:transform .4s}.deur.l{transform-origin:0 50%}.deur.r{transform-origin:100% 50%}
 .open .deur{transform:scaleX(.22)}
-.dpaard{width:calc(19*var(--u));left:calc(50vw + 24*var(--u));bottom:calc(var(--b) + 17*var(--u))}
-.dschaap{width:calc(14*var(--u));left:calc(50vw + 2*var(--u));bottom:calc(var(--b) + 21*var(--u))}
-.dkoe{width:calc(22*var(--u));left:calc(50vw + 5*var(--u));bottom:calc(var(--b) + 3*var(--u))}
+.dpaard{width:calc(19*var(--u));left:calc(50vw + 23*var(--u));bottom:calc(var(--b) + 20*var(--u))}
+.dschaap{width:calc(14*var(--u));left:calc(50vw - 6*var(--u));bottom:calc(var(--b) + 23*var(--u))}
+.dkoe{width:calc(21*var(--u));left:calc(50vw + 34*var(--u));bottom:calc(var(--b) + 3*var(--u))}
 .dtrek{width:calc(30*var(--u));left:calc(50vw - 28*var(--u));bottom:calc(var(--b) + 1*var(--u))}
 .dkip{width:calc(10*var(--u));left:calc(50vw - 46*var(--u));bottom:calc(var(--b) + 3*var(--u))}
+.dboer{width:calc(18*var(--u));left:calc(50vw + 6*var(--u));bottom:calc(var(--b) + 1.5*var(--u))}
+.zwaai{transform-box:view-box;transform-origin:112px 120px;animation:zwaai .9s ease-in-out infinite alternate}
+@media(max-aspect-ratio:6/5){.dschaap,.dpaard{display:none}.dkoe{width:calc(18*var(--u));left:calc(50vw + 1*var(--u));bottom:calc(var(--b) + 16*var(--u))}.dboer{left:calc(50vw + 9*var(--u))}}
 .ballon{position:absolute;left:0;bottom:92%;padding:.35em .7em .25em;border-radius:22px 22px 22px 4px;background:#fff;font-weight:850;font-size:clamp(20px,3vw,34px);white-space:nowrap;box-shadow:0 4px 0 rgb(43 26 18/.25);z-index:5}
 .borden{position:absolute;z-index:4;inset:auto 0 0;height:var(--b);display:flex;gap:clamp(8px,2vw,24px);justify-content:center;padding:6px 16px 20px;max-width:1000px;margin:auto}
 .borden a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:26px;background:var(--geel);padding:8px 6px 10px;font-weight:850;font-size:clamp(18px,2.7vw,30px);line-height:1;box-shadow:0 9px 0 #b8810c}
@@ -166,6 +169,7 @@ main{min-height:100%}
 .thuis .rij{animation:rij 3.6s ease-in-out;z-index:3}.doek.rij{max-width:none;animation:rij 3.6s ease-in-out}
 .rij .wiel{animation:draai .7s linear infinite}
 .lijst .rij .wiel{animation:none}
+@keyframes zwaai{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
 @keyframes hup{30%{transform:translateY(-16%) rotate(-3deg)}60%{transform:none}75%{transform:translateY(-6%)}}
 @keyframes tril{50%{transform:translate(3px,-4px)}}
 @keyframes rij{49.9%{transform:translateX(110vw)}50%{transform:translateX(-110vw);}}
@@ -205,4 +209,4 @@ main{min-height:100%}
   .borden a{border-radius:20px}.borden{--b:112px}
   .weet{padding-top:20px}.weet h1{font-size:34px;margin:0 70px 12px 0}.feit{padding:10px 14px;margin-bottom:12px;font-size:17px}.held{width:min(100%,62vh)}
 }
-@media(prefers-reduced-motion:reduce){.wolk,.wieken,#feest i{animation:none}#feest{display:none}}
+@media(prefers-reduced-motion:reduce){.wolk,.wieken,.zwaai,#feest i{animation:none}#feest{display:none}}
