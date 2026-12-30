@@ -69,22 +69,25 @@ const DIER = {
 // ---- Machines ----
 const wiel = (x, y, r, deel = 'velg', kleur = '#f7c325') => `<g class="wiel"><circle cx="${x}" cy="${y}" r="${r - 3}" fill="#2a2726" stroke="#2a2726" stroke-width="6" stroke-dasharray="${r * .2} ${r * .13}"/><circle cx="${x}" cy="${y}" r="${r - 4}" fill="#35312f"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="#1c1a19"/><circle data-deel="${deel}" cx="${x}" cy="${y}" r="${r * .56}" style="fill:var(--${deel},${kleur})"/><circle cx="${x}" cy="${y}" r="${r * .4}" fill="#000" opacity=".16" pointer-events="none"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${x}" cy="${y - r * .28}" r="${r * .065}" fill="#fff8e0" transform="rotate(${a} ${x} ${y})" pointer-events="none"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r * .14}" fill="#fff8e0" pointer-events="none"/></g>`;
 // Het hoofd van de boer: warrig lichtbruin haar, blauwgrijze ogen, blosjes en een brede lach
-const boerHoofd = () => `<ellipse cx="17" cy="56" rx="6" ry="9" fill="#e9ad86"/><ellipse cx="83" cy="56" rx="6" ry="9" fill="#e9ad86"/>
+const boerGezicht = `<ellipse cx="17" cy="56" rx="6" ry="9" fill="#e9ad86"/><ellipse cx="83" cy="56" rx="6" ry="9" fill="#e9ad86"/>
   <path d="M18 46q0-30 32-30t32 30v12q0 32-32 34-32-2-32-34z" fill="#f8cfae"/><path d="M82 46v12q0 32-32 34-8 0-15-4 34 0 38-44z" fill="#d98f68" opacity=".25"/>
   <ellipse cx="28" cy="67" rx="8" ry="6" fill="#f0897f" opacity=".5"/><ellipse cx="72" cy="67" rx="8" ry="6" fill="#f0897f" opacity=".5"/>
+  <path d="M46 62q4 5 9 0" fill="none" stroke="#d08a62" stroke-width="3" stroke-linecap="round"/>`;
+const boerHoofd = () => `${boerGezicht}
   ${[36, 64].map(x => `<ellipse cx="${x}" cy="54" rx="7.500" ry="7" fill="#fff"/><circle cx="${x}" cy="54" r="5.200" fill="#6f9bb0"/><circle cx="${x}" cy="54" r="2.800" fill="#22160f"/><circle cx="${x - 2}" cy="52" r="1.600" fill="#fff"/>`).join('')}
-  <path d="M46 62q4 5 9 0" fill="none" stroke="#d08a62" stroke-width="3" stroke-linecap="round"/>
   <path d="M32 70q18 7 36 0-3 15-18 15T32 70z" fill="#a83a3a"/><path d="M35 71.500q15 5 30 0l-2 5q-13 4-26 0z" fill="#fff"/>
   <path d="M14 56Q6 34 16 22q4-10 14-12l-2-6 12 4q8-8 18-4l10 0-3 5q14 3 17 14 8 12 3 33l-6-4-1-12-8 4-3-7-9 8-5-7-9 9-6-7-8 9-5-6-6 6z" fill="#9a7048"/>
   <path d="M20 34q2-16 16-20M34 38q0-14 12-22M50 38q4-10 2-22M66 38q2-12-6-22M77 36q0-10-6-16" fill="none" stroke="#c79a68" stroke-width="3.500" stroke-linecap="round"/>`;
 const boer = `<g pointer-events="none"><path d="M56 90q0-22 24-22t24 22z" fill="#26262b"/><path d="M68 90V74M92 90V74" stroke="#2f62b5" stroke-width="7"/><g transform="translate(52.500 26) scale(.52)">${boerHoofd()}</g></g>`;
+const broekspijpen = `<path d="M46 180h70v32H84l-3-28-4 28H45z" fill="#2f62b5"/><path d="M101 180h14l1 32h-14z" fill="#16336a" opacity=".35"/>`;
+const boerLijf = `<path d="M42 124q2-18 22-18h32q20 0 22 18l-3 50H46z" fill="#26262b"/><path d="M66 106q14 12 28 0l-4 -8H70z" fill="#f8cfae"/>
+  <path d="M46 156h69l1 36H45z" fill="#2f62b5"/><path d="M56 128h49v32H56z" fill="#3a72cb"/><path d="M58 130l-6-20M103 130l6-20" stroke="#2f62b5" stroke-width="9" stroke-linecap="round"/><path d="M98 128h7v28h10v36h-13z" fill="#16336a" opacity=".35"/><path d="M68 140h25v13q-12 7-25 0z" fill="#2f62b5"/><circle cx="59" cy="132" r="4" fill="#ffd23f"/><circle cx="102" cy="132" r="4" fill="#ffd23f"/><circle cx="80.500" cy="120" r="2.500" fill="#e9e2d6"/>`;
 // De hele boer, die zwaait
 const zwaaiBoer = () => svg(170, 250, `<ellipse cx="80" cy="240" rx="52" ry="8" fill="#1d3a12" opacity=".25"/>
   <path d="M50 206h27v30H42q-2-12 8-14zM84 206h27v16q10 2 8 14H84z" fill="#3f7d3a"/><path d="M42 232h35v6H42zM84 232h35v6H84z" fill="#24501f"/>
   <path d="M46 118q-18 10-20 44" fill="none" stroke="#26262b" stroke-width="19" stroke-linecap="round"/><circle cx="26" cy="172" r="10" fill="#f8cfae"/>
   <g class="zwaai"><path d="M112 120q24-4 32-38" fill="none" stroke="#26262b" stroke-width="19" stroke-linecap="round"/><path d="M137 66l-5-13M144 63v-16M151 64l5-14M136 73l-10-5" stroke="#f8cfae" stroke-width="7" stroke-linecap="round"/><circle cx="145" cy="70" r="11" fill="#f8cfae"/></g>
-  <path d="M42 124q2-18 22-18h32q20 0 22 18l-3 50H46z" fill="#26262b"/><path d="M66 106q14 12 28 0l-4 -8H70z" fill="#f8cfae"/>
-  <path d="M46 156h69l1 56H84l-3-28-4 28H45z" fill="#2f62b5"/><path d="M56 128h49v32H56z" fill="#3a72cb"/><path d="M58 130l-6-20M103 130l6-20" stroke="#2f62b5" stroke-width="9" stroke-linecap="round"/><path d="M98 128h7v28h10l1 56h-14z" fill="#16336a" opacity=".35"/><path d="M68 140h25v13q-12 7-25 0z" fill="#2f62b5"/><circle cx="59" cy="132" r="4" fill="#ffd23f"/><circle cx="102" cy="132" r="4" fill="#ffd23f"/><circle cx="80.500" cy="120" r="2.500" fill="#e9e2d6"/>
+  ${broekspijpen}${boerLijf}
   <g class="kop" transform="translate(27 2) scale(1.07)">${boerHoofd()}</g>`);
 // De trekker rijdt naar rechts; grond op y = 190
 const trekkerDeel = () => `<g class="trekker">
