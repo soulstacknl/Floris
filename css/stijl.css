@@ -74,7 +74,7 @@ main{min-height:100%}
 .rij{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);max-width:1200px;margin:auto}
 .trekkers .rij,.spelletjes .rij{grid-template-columns:repeat(6,minmax(0,1fr))}
 .trekkers .rij a{grid-column:span 2}
-.spelletjes .rij a{grid-column:span 2}
+.spelletjes .rij{grid-template-columns:repeat(12,minmax(0,1fr))}.spelletjes .rij a{grid-column:span 3}.spelletjes .rij a:nth-child(n+5){grid-column:span 4}
 .rij a{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;align-items:center;text-align:center;border-radius:30px;padding:20px 16px 14px;font-weight:850;font-size:clamp(19px,2.3vw,28px);line-height:1.1;background:#8fd05a;box-shadow:0 8px 0 #2f6b1b}
 .rij a:active{transform:translateY(6px);box-shadow:none}
 .trekkers .rij a{background:var(--wit);box-shadow:0 8px 0 #c08a10}
@@ -129,7 +129,7 @@ main{min-height:100%}
 .klaar button:active,.acties button:active{transform:translateY(5px);box-shadow:none}
 .nee{animation:nee .4s}.weg{opacity:.35}
 
-.rijden,.trampoline,.voetbal{height:100%;min-height:420px;background:var(--wit)}
+.rijden,.trampoline,.voetbal,.sloot{height:100%;min-height:420px;background:var(--wit)}
 .trampoline{background:var(--geel)}
 .springveld{background:linear-gradient(#2f9fdc,#a8e0f5)!important}
 .springveld i{position:absolute}.springveld .hoog,.springveld .wereld{inset:0;--f:min(44cqh,58cqw)}
@@ -165,6 +165,25 @@ main{min-height:100%}
 .bal{left:0;bottom:0}.klaarvoor .bal{filter:drop-shadow(0 0 7px #fff)}
 .stand{left:16px;top:14px;display:flex!important;align-items:center;gap:10px;background:#fff;border-radius:30px;padding:8px 20px 8px 10px}.stand svg{width:40px}.stand b{font-size:36px;line-height:1;font-weight:900;padding-top:.12em}
 .olithumb svg:first-child{height:42%!important;align-self:flex-end}
+.spel.sloot{background:#6fc3ea}
+.slootveld{background:linear-gradient(#2f9fdc,#c9eefa 70%)!important;cursor:crosshair}
+.slootveld>*{position:absolute;display:block}
+.slootveld{--g:0}.slootveld .wolkje{width:24cqh;top:8%;left:22%}.slootveld .wolkje.b{top:20%;left:64%;width:18cqh}
+.slootveld .achter{height:42cqh;bottom:4cqh}.wei{inset:auto 0 0;height:19cqh;background:linear-gradient(#5fae3b,#4c9a30)}
+.water{right:0;bottom:0;width:25%;height:19cqh}
+.slootveld .springer{--f:min(27cqh,33cqw);left:0;bottom:0;width:calc(var(--f)*.67);transform:none}
+.slootveld .tramp{--f:min(27cqh,33cqw);left:68%;bottom:5cqh;width:calc(var(--f)*1.25)}
+@container (max-aspect-ratio:6/5){.slootveld .tramp{left:60%}}
+.rietje{right:.5%;bottom:14cqh;width:9cqh}.schutter{left:1%;bottom:6cqh;width:calc(min(27cqh,33cqw)*.42);transform-origin:50% 100%}.leunt{animation:leunt .3s}
+.schutter .g1{display:none}.slootveld>.ballon{font-size:clamp(20px,5.4cqh,34px)}.slootveld>.ballon.links{border-radius:22px 22px 4px 22px}
+.slootveld .tranen path{animation:traan .35s linear infinite}
+.punten,.vizier{left:0;bottom:0;visibility:hidden}.mikt .punten,.mikt .vizier{visibility:visible}
+.punten i{position:absolute;left:-6px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgb(43 26 18/.4)}
+.vizier::before{content:"";position:absolute;left:-24px;bottom:-24px;width:48px;height:48px;border-radius:50%;border:5px solid var(--rood);background:radial-gradient(circle,var(--rood) 0 5px,rgb(255 255 255/.4) 6px)}
+.spat{width:0;height:0}.spat i{position:absolute;left:-7px;bottom:0;width:14px;height:20px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#8bd3f5;opacity:0}
+.nat i{animation:spat .8s ease-out}
+.spat i:nth-child(1){--x:-88px;--y:-54px}.spat i:nth-child(2){--x:-66px;--y:-78px}.spat i:nth-child(3){--x:-44px;--y:-102px}.spat i:nth-child(4){--x:-22px;--y:-126px}.spat i:nth-child(5){--x:0px;--y:-150px}.spat i:nth-child(6){--x:22px;--y:-126px}.spat i:nth-child(7){--x:44px;--y:-102px}.spat i:nth-child(8){--x:66px;--y:-78px}.spat i:nth-child(9){--x:88px;--y:-54px}
+.mik .mini{display:flex;align-items:center;justify-content:center;height:100%;flex:0 1 60%}.mik>svg:first-child{height:34%!important;align-self:center}
 .mini{flex-direction:column;gap:0!important}.mini>svg{height:62%!important;overflow:visible}.mini>svg+svg{height:38%!important;margin-top:-5%}.mini>svg:first-child{position:relative;z-index:1}
 .veld{position:relative;flex:1;width:100%;max-width:1240px;min-height:0;max-height:640px;overflow:hidden;border-radius:30px;background:linear-gradient(#4db4e6,#c9eefa 60%);container-type:size;touch-action:none}
 .veld>span{position:absolute;display:block}
@@ -251,6 +270,8 @@ div.trein{flex:1;display:flex;align-items:flex-end;justify-content:center;width:
 @keyframes leun{50%{transform:translateX(-62%) rotate(-7deg)}}
 @keyframes snik{to{transform:translateY(3px) rotate(1.5deg)}}
 @keyframes traan{to{stroke-dashoffset:-18}}
+@keyframes leunt{50%{transform:rotate(12deg)}}
+@keyframes spat{0%{opacity:1;transform:none}55%{opacity:1;transform:translate(calc(var(--x)*.7),var(--y))}100%{opacity:0;transform:translate(var(--x),20px)}}
 @keyframes hup{30%{transform:translateY(-16%) rotate(-3deg)}60%{transform:none}75%{transform:translateY(-6%)}}
 @keyframes tril{50%{transform:translate(3px,-4px)}}
 @keyframes rij{49.9%{transform:translateX(110vw)}50%{transform:translateX(-110vw);}}
@@ -265,7 +286,7 @@ div.trein{flex:1;display:flex;align-items:flex-end;justify-content:center;width:
 
 @media(max-width:760px),(max-width:1100px) and (orientation:portrait){
   .rij,.trekkers .rij,.spelletjes .rij{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trekkers .rij a,.spelletjes .rij a{grid-column:auto}
+  .trekkers .rij a,.spelletjes .rij a,.spelletjes .rij a:nth-child(n+5){grid-column:auto}.spelletjes .rij a:last-child{grid-column:1/-1}
   .rij a{padding:14px 10px 12px;border-radius:24px}
   .trekkers .rij a>svg{height:92px}
   .weet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
@@ -273,7 +294,7 @@ div.trein{flex:1;display:flex;align-items:flex-end;justify-content:center;width:
   .n3{--k:2;--v:.7}.n4{--k:2;--v:.5}.n6{--k:3;--v:.75}.hoeveel button{font-size:16px;padding:6px 12px 2px}.hoeveel{gap:6px}
   .spel header{padding:0 66px}.spel header p{font-size:18px}
   .hok{flex-direction:column;align-items:center;justify-content:flex-end}.hen{width:44%;margin-bottom:-10px}.nest{flex:none;width:100%}
-  .veld{max-height:62vh}.springveld,.tuinveld{max-height:none}.rijden{justify-content:center}.keuze{align-content:center}
+  .veld{max-height:62vh}.springveld,.tuinveld,.slootveld{max-height:none}.rijden{justify-content:center}.keuze{align-content:center}
 }
 @media(max-width:600px){
   .borden{gap:7px;padding-inline:9px}.borden a{font-size:min(15px,3.9vw);padding-inline:3px;border-radius:20px}
@@ -285,7 +306,7 @@ div.trein{flex:1;display:flex;align-items:flex-end;justify-content:center;width:
 }
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.trekkers .rij a>svg{height:190px}}
 @media(max-height:480px){
-  .spel{gap:10px;padding-bottom:14px}.spel header p{display:none}.spel header{min-height:0}.rijden,.trampoline,.voetbal{min-height:0}
+  .spel{gap:10px;padding-bottom:14px}.spel header p{display:none}.spel header{min-height:0}.rijden,.trampoline,.voetbal,.sloot{min-height:0}
   .wie,.eieren,.verven{height:100%}.tel i{width:30px}
   .roep{padding:6px 24px 2px;font-size:34px}
   .keuze{min-height:0;grid-template-rows:minmax(0,1fr)}.keuze button{aspect-ratio:auto;height:100%;padding:10px;grid-template-rows:minmax(0,1fr)}.keuze svg{height:100%}

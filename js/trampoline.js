@@ -44,6 +44,12 @@ const springBoer = (kracht, haar) => {
       <path d="M17 50Q12 14 50 13q38 1 33 37-3-18-33-20-30 2-33 20z" fill="#85603c"/>
       <g class="haren" fill="#9a7048">${PLUKKEN.map(p => `<path d="${pluk(p, haar)}"/>`).join('')}</g><g class="glans" fill="none" stroke="#c79a68" stroke-width="3" stroke-linecap="round">${PLUKKEN.map(p => `<path d="${plukLicht(p, haar)}"/>`).join('')}</g></g></svg>`;
 };
+const ledenVan = bak => Object.fromEntries(['beenL', 'beenR', 'laarsL', 'laarsR', 'armL', 'armR', 'handL', 'handR', 'gezicht'].map(k => [k, bak.querySelector('.' + k)]));
+const zetLeden = (el, l) => {
+  for (const k of ['armL', 'armR', 'beenL', 'beenR']) el[k].setAttribute('d', l[k]);
+  for (const [k, p] of [['handL', l.hl], ['handR', l.hr]]) { el[k].setAttribute('cx', p[0]); el[k].setAttribute('cy', p[1]); }
+  el.laarsL.setAttribute('transform', `translate(${l.vl}) rotate(${l.hoekL})`); el.laarsR.setAttribute('transform', `translate(${l.vr}) rotate(${l.hoekR})`);
+};
 const trampolineSvg = (extra = '') => svg(360, 130, `<ellipse cx="180" cy="122" rx="160" ry="9" fill="#1d3a12" opacity=".28"/>
   <path d="M60 60v58M300 60v58M128 72v52M232 72v52" stroke="#4b4744" stroke-width="9" stroke-linecap="round"/>
   <path class="zak" d="M40 50Q180 76 320 50z" fill="#0c0c0e"/>
@@ -57,7 +63,7 @@ SPEL.trampoline = s => {
       <span class="tramp">${trampolineSvg()}</span><span class="springer">${springBoer(0, 0)}</span></span>
     <span class="kracht"><i></i></span></button>`;
   const veld = $('.veld'), springer = $('.springer'), figuur = springer.firstElementChild, wereld = $('.wereld'), hoog = $('.hoog'), balk = $('.kracht i'), zak = $('.zak'), kuil = $('.kuil');
-  const el = Object.fromEntries(['beenL', 'beenR', 'laarsL', 'laarsR', 'armL', 'armR', 'handL', 'handR', 'gezicht'].map(k => [k, $('.' + k)]));
+  const el = ledenVan(springer);
   const haren = $$('.haren path'), glans = $$('.glans path');
   const G = 5; // zwaartekracht; hoogtes zijn in veldhoogtes
   let kracht = 0, y = 0, v = 0, veer = 0, veerV = 0, haar = 0, camera = 0, gezicht = 0, gejuicht = false, vorige = 0, raf;
@@ -80,10 +86,8 @@ SPEL.trampoline = s => {
     // Het doek veert na als een gedempte veer
     veerV += (-260 * veer - 13 * veerV) * dt; veer += veerV * dt;
     const door = Math.max(-.1, Math.min(.3, veer)), grond = y < .02 ? door : 0;
-    const lucht = klem(y / .3), a = kracht * tussen(.35, 1, lucht), sp = kracht * lucht, l = ledematen(a, sp);
-    el.armL.setAttribute('d', l.armL); el.armR.setAttribute('d', l.armR); el.beenL.setAttribute('d', l.beenL); el.beenR.setAttribute('d', l.beenR);
-    for (const [k, p] of [['handL', l.hl], ['handR', l.hr]]) { el[k].setAttribute('cx', p[0]); el[k].setAttribute('cy', p[1]); }
-    el.laarsL.setAttribute('transform', `translate(${l.vl}) rotate(${l.hoekL})`); el.laarsR.setAttribute('transform', `translate(${l.vr}) rotate(${l.hoekR})`);
+    const lucht = klem(y / .3), a = kracht * tussen(.35, 1, lucht), sp = kracht * lucht;
+    zetLeden(el, ledematen(a, sp));
     // Haren wapperen mee bij het vallen en staan op het laatst helemaal rechtop
     const doel = klem((kracht - .3) / .5 + (v < 0 ? -v * .12 * kracht : 0)); haar += (doel - haar) * Math.min(1, dt * 9);
     const tril = kracht > .8 ? Math.sin(nu / 45) * .03 : 0;

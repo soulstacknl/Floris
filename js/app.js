@@ -58,6 +58,7 @@ const spelplaat = s => ({ rijden: () => MACHINE.balenpers(), wie: () => `<span c
   letter: () => `<span class="proef"><i>k</i>${DIER.kip()}</span>`, maken: () => '<span class="proef"><i>v</i><i>i</i><i>s</i></span>', lees: () => `<span class="proef"><em>vis</em>${PLAAT.vis()}</span>`,
   voeren: () => `<span class="proef">${DIER.varken()}${PLAAT.appel()}</span>`, trein: () => `<span class="proef">${[1, 2].map(n => `<span class="wagon">${PLAAT.wagen()}<b>${n}</b></span>`).join('')}${MACHINE.trekker()}</span>`,
   voetbal: () => `<span class="olithumb">${voetbal()}${olivierStaat()}</span>`,
+  sloot: () => `<span class="mik">${voetbal()}<span class="mini">${springBoer(.5, .05)}${trampolineSvg()}</span></span>`,
   trampoline: () => `<span class="mini">${springBoer(1, 1)}${trampolineSvg()}</span>`,
   verven: () => `<span style="--kap:#d8321f;--spatbord:#ffd23f;--velg:#8cc63f;--dak:#1f5fc2">${MACHINE.trekker()}</span>` })[s.id]();
 
