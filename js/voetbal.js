@@ -1,12 +1,13 @@
 // Voetballen in de tuin: tik op Olivier, dan schiet Floris de bal daarheen.
 // Raak: Olivier valt op zijn billen en huilt even. Daarna staat hij weer lachend op.
+const olivierHaar = `<path d="M15 50Q4 28 20 16 24 4 42 5q8-6 18-1 20 0 24 15 12 12 2 32-1-12-7-18-4-10-15-13-12 5-26 3-10 1-13 10-6 5-8 17z" fill="#c08a45"/>
+  <path d="M22 26q8-14 24-15M42 17q14-8 30 2M76 24q9 7 8 17M34 12q-6-6-1-10M60 8q8-7 13-2" fill="none" stroke="#e6ba74" stroke-width="3.500" stroke-linecap="round"/>`;
 const olivierKop = gezicht => `<path d="M22 42Q10 58 20 70M80 42q12 16 2 28" fill="none" stroke="#b07a3a" stroke-width="8" stroke-linecap="round"/>
   <ellipse cx="17" cy="58" rx="6" ry="9" fill="#eab18a"/><ellipse cx="83" cy="58" rx="6" ry="9" fill="#eab18a"/>
   <path d="M18 44q0-32 32-32t32 32v14q0 32-32 34-32-2-32-34z" fill="#fbd5b3"/><path d="M82 46v12q0 32-32 34-8 0-15-4 34 0 38-44z" fill="#d98f68" opacity=".22"/>
   <ellipse cx="28" cy="68" rx="8" ry="6" fill="#f0897f" opacity=".55"/><ellipse cx="72" cy="68" rx="8" ry="6" fill="#f0897f" opacity=".55"/>
   ${gezicht}<path d="M46 63q4 5 9 0" fill="none" stroke="#d08a62" stroke-width="3" stroke-linecap="round"/>
-  <path d="M15 50Q4 28 20 16 24 4 42 5q8-6 18-1 20 0 24 15 12 12 2 32-1-12-7-18-4-10-15-13-12 5-26 3-10 1-13 10-6 5-8 17z" fill="#c08a45"/>
-  <path d="M22 26q8-14 24-15M42 17q14-8 30 2M76 24q9 7 8 17M34 12q-6-6-1-10M60 8q8-7 13-2" fill="none" stroke="#e6ba74" stroke-width="3.500" stroke-linecap="round"/>`;
+  ${olivierHaar}`;
 const OLIVIER_GEZICHT = {
   lach: `<path d="M29 43q7-4 13-1M58 42q7-3 13 1" fill="none" stroke="#a5763b" stroke-width="3" stroke-linecap="round"/>${oog(36, 54, 6)}${oog(64, 54, 6)}${lach(18, 18)}`,
   schater: `<path d="M28 41q7-5 14-1M58 40q7-4 14 1" fill="none" stroke="#a5763b" stroke-width="3" stroke-linecap="round"/><path d="M28 56q8-11 16 0M56 56q8-11 16 0" fill="none" stroke="#22160f" stroke-width="4" stroke-linecap="round"/>${lach(20, 23)}`,

@@ -1,7 +1,7 @@
 // Trampoline springen. Elke tik geeft kracht; de kracht zakt vanzelf weer weg.
 // Hoe meer kracht, hoe hoger de sprong, hoe blijer het gezicht en hoe rechter de haren.
 const tussen = (a, b, t) => a + (b - a) * t;
-const klem = t => Math.max(0, Math.min(1, t));
+const klem = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 // Negen plukken haar, van links naar rechts. t = 0: over het voorhoofd, t = 1: recht omhoog.
 const PLUKKEN = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const u = i / 8, b = Math.sin(Math.PI * u); return { x: 20 + 60 * u, y: 38 - 20 * b, rx: 14 + 72 * u + (i % 2 ? 5 : -2), ry: 58 - 14 * b + (i % 2 ? 0 : 4), ox: 50 + (u - .5) * 92, oy: -34 + Math.abs(u - .5) * 58 + (i % 2 ? 9 : 0) }; });

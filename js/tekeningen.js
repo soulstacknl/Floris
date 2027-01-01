@@ -73,11 +73,12 @@ const boerGezicht = `<ellipse cx="17" cy="56" rx="6" ry="9" fill="#e9ad86"/><ell
   <path d="M18 46q0-30 32-30t32 30v12q0 32-32 34-32-2-32-34z" fill="#f8cfae"/><path d="M82 46v12q0 32-32 34-8 0-15-4 34 0 38-44z" fill="#d98f68" opacity=".25"/>
   <ellipse cx="28" cy="67" rx="8" ry="6" fill="#f0897f" opacity=".5"/><ellipse cx="72" cy="67" rx="8" ry="6" fill="#f0897f" opacity=".5"/>
   <path d="M46 62q4 5 9 0" fill="none" stroke="#d08a62" stroke-width="3" stroke-linecap="round"/>`;
+const boerHaar = `<path d="M14 56Q6 34 16 22q4-10 14-12l-2-6 12 4q8-8 18-4l10 0-3 5q14 3 17 14 8 12 3 33l-6-4-1-12-8 4-3-7-9 8-5-7-9 9-6-7-8 9-5-6-6 6z" fill="#9a7048"/>
+  <path d="M20 34q2-16 16-20M34 38q0-14 12-22M50 38q4-10 2-22M66 38q2-12-6-22M77 36q0-10-6-16" fill="none" stroke="#c79a68" stroke-width="3.500" stroke-linecap="round"/>`;
 const boerHoofd = () => `${boerGezicht}
   ${[36, 64].map(x => `<ellipse cx="${x}" cy="54" rx="7.500" ry="7" fill="#fff"/><circle cx="${x}" cy="54" r="5.200" fill="#6f9bb0"/><circle cx="${x}" cy="54" r="2.800" fill="#22160f"/><circle cx="${x - 2}" cy="52" r="1.600" fill="#fff"/>`).join('')}
   <path d="M32 70q18 7 36 0-3 15-18 15T32 70z" fill="#a83a3a"/><path d="M35 71.500q15 5 30 0l-2 5q-13 4-26 0z" fill="#fff"/>
-  <path d="M14 56Q6 34 16 22q4-10 14-12l-2-6 12 4q8-8 18-4l10 0-3 5q14 3 17 14 8 12 3 33l-6-4-1-12-8 4-3-7-9 8-5-7-9 9-6-7-8 9-5-6-6 6z" fill="#9a7048"/>
-  <path d="M20 34q2-16 16-20M34 38q0-14 12-22M50 38q4-10 2-22M66 38q2-12-6-22M77 36q0-10-6-16" fill="none" stroke="#c79a68" stroke-width="3.500" stroke-linecap="round"/>`;
+  ${boerHaar}`;
 const boer = `<g pointer-events="none"><path d="M56 90q0-22 24-22t24 22z" fill="#26262b"/><path d="M68 90V74M92 90V74" stroke="#2f62b5" stroke-width="7"/><g transform="translate(52.500 26) scale(.52)">${boerHoofd()}</g></g>`;
 const broekspijpen = `<path d="M46 180h70v32H84l-3-28-4 28H45z" fill="#2f62b5"/><path d="M101 180h14l1 32h-14z" fill="#16336a" opacity=".35"/>`;
 const boerLijf = `<path d="M42 124q2-18 22-18h32q20 0 22 18l-3 50H46z" fill="#26262b"/><path d="M66 106q14 12 28 0l-4 -8H70z" fill="#f8cfae"/>

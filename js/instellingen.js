@@ -3,3 +3,5 @@
 const NAAM = 'Floris';
 // De naam van het broertje in het voetbalspel (leeg = 'je broertje').
 const NAAM_BROERTJE = 'Olivier';
+// Wie er meedoet met tikkertje, naast mama, papa en het broertje.
+const NAAM_MEESPELER = 'Luc';

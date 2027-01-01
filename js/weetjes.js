@@ -26,6 +26,8 @@ const SPELLEN = [
   { id: 'trampoline', naam: 'Trampoline springen', uitleg: 'Druk heel vaak! Dan springt hij steeds hoger.' },
   { id: 'voetbal', naam: 'Voetballen', uitleg: `Tik op ${NAAM_BROERTJE || 'je broertje'} en schiet de bal!` },
   { id: 'sloot', naam: 'In de sloot!', uitleg: `Mik op ${NAAM || 'de boer'}, maar mik hoog! De bal zakt.` },
+  { id: 'tikkertje', naam: 'Tikkertje', uitleg: `${NAAM || 'De boer'} rent naar je vinger. Tik iedereen!` },
+  { id: 'carnaval', naam: 'Carnavalswagen', uitleg: 'Bouw een wagen met lichtjes!' },
   { id: 'letter', groep: 'lezen', naam: 'Eerste letter', uitleg: 'Met welke letter begint het woord?' },
   { id: 'maken', groep: 'lezen', naam: 'Woordjes maken', uitleg: 'Tik de letters aan, van voor naar achter.' },
   { id: 'lees', groep: 'lezen', naam: 'Lees en kies', uitleg: 'Lees het woord. Welk plaatje hoort erbij?' },
